@@ -4,11 +4,13 @@
   "private": false,
   "description": "A defensive security and bug bounty research workspace.",
   "type": "module",
-  "engines": { "node": ">=20.19.0" },
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "scripts": {
     "dev": "tsx server.ts",
     "build": "tsc --noEmit && vite build",
-    "start": "tsx server.ts",
+    "start": "node --import tsx --input-type=module -e \"process.env.NODE_ENV='production'; await import('./server.ts')\"",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test test/scope.test.ts"
   },
