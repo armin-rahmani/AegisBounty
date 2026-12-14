@@ -6,9 +6,10 @@ This roadmap describes intended work, not completed features.
 - [x] Public repository scaffold and project documentation
 - [x] Local-only hostname scope rule checker
 - [x] Passive-by-default interface
-- [ ] Automated tests for scope boundary cases
-- [ ] Explicit excluded-asset precedence and path-prefix rules
-- [ ] Robust IP address classification (IPv4 and IPv6)
+- [x] Automated tests for scope boundary cases
+- [x] Explicit excluded-host precedence
+- [x] IPv4 and IPv6 literal classification for common non-public/reserved ranges
+- [x] GitHub Actions type-check, test, and build workflow
 
 ## Phase 2 — Research records
 - [ ] SQLite persistence and idempotent migrations
@@ -26,7 +27,7 @@ This roadmap describes intended work, not completed features.
 - [ ] CVSS v3.1 calculator with test vectors
 - [ ] Report builder that only exports eligible, validated findings
 - [ ] OWASP reference library
-- [ ] Regression tests and CI
+- [ ] More integration and API tests
 
 ## Phase 5 — Evidence-based learning
 - [ ] Discovery → validation → outcome → lesson extraction → knowledge update
