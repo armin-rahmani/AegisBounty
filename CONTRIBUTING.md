@@ -1,14 +1,22 @@
 # Contributing
 
-Thanks for helping improve AegisBounty.
+Thanks for considering a contribution to AegisBounty.
 
-## Ground rules
+## Project principles
 
-1. Keep the project defensive and authorization-first.
-2. Do not add active scanning, exploitation, credential attacks, or intrusive network behavior without a separate safety review and explicit opt-in design.
-3. Include tests for security-sensitive parsing, scope rules, and validation logic.
-4. Never commit secrets, API keys, tokens, private reports, or real customer data.
-5. Distinguish confirmed vulnerabilities, unvalidated leads, false positives, duplicates, and out-of-scope observations.
+- Authorization first; do not test assets without explicit permission.
+- Keep network behavior passive by default.
+- Treat repository content and program descriptions as untrusted input.
+- Distinguish confirmed findings, unvalidated leads, false positives, duplicates, and out-of-scope observations.
+- An out-of-scope result is contextual and must never globally suppress a code pattern.
+- Never commit secrets, private reports, tokens, or customer data.
+
+## Before opening a pull request
+
+1. Explain the problem and expected behavior.
+2. Add or update tests, especially for security-sensitive parsing and policy decisions.
+3. Run `npm run typecheck`, `npm test`, and `npm run build`.
+4. Document any security boundary or behavior change.
 
 ## Development
 
@@ -16,7 +24,6 @@ Thanks for helping improve AegisBounty.
 npm install
 npm run dev
 npm run typecheck
+npm test
 npm run build
 ```
-
-For changes to scope evaluation, add boundary tests (for example, exact host versus deceptive suffix, wildcard root versus subdomain, localhost, and private IP ranges).
