@@ -87,7 +87,7 @@ app.post("/api/scope/check", (req, res) => {
 
 if (isProduction) {
   app.use(express.static(path.join(currentDir, "dist")));
-  app.get("*", (_req, res) => res.sendFile(path.join(currentDir, "dist", "index.html")));
+  app.get("/{*splat}", (_req, res) => res.sendFile(path.join(currentDir, "dist", "index.html")));
 } else {
   const vite = await createViteServer({
     configFile: path.join(currentDir, "vite.config.ts"),
