@@ -14,6 +14,7 @@ export default function App() {
   const [active, setActive] = useState("Overview");
   const [asset, setAsset] = useState("https://app.example.com");
   const [rules, setRules] = useState("example.com\n*.example.org");
+  const [excludedRules, setExcludedRules] = useState("");
   const [result, setResult] = useState<ScopeResult | null>(null);
   const [checking, setChecking] = useState(false);
 
@@ -27,6 +28,7 @@ export default function App() {
         body: JSON.stringify({
           asset,
           allowedHosts: rules.split("\n").map((item) => item.trim()).filter(Boolean),
+          excludedHosts: excludedRules.split("\n").map((item) => item.trim()).filter(Boolean),
         }),
       });
       const data = await response.json();
@@ -93,7 +95,9 @@ export default function App() {
             <label>ASSET URL</label>
             <input value={asset} onChange={(event) => setAsset(event.target.value)} placeholder="https://app.example.com" />
             <label>ALLOWED HOST RULES <small>One per line · exact host or *.subdomain pattern</small></label>
-            <textarea value={rules} onChange={(event) => setRules(event.target.value)} rows={5} />
+            <textarea value={rules} onChange={(event) => setRules(event.target.value)} rows={4} />
+            <label>EXCLUDED HOST RULES <small>Optional · exclusions always override allowed rules</small></label>
+            <textarea value={excludedRules} onChange={(event) => setExcludedRules(event.target.value)} rows={3} placeholder="admin.example.com" />
             <button className="primary-button" onClick={checkScope} disabled={checking}>{checking ? "CHECKING..." : "CHECK SCOPE →"}</button>
             {result && <div className={result.eligible ? "result success" : "result blocked"}>
               <strong>{result.eligible ? "MATCH FOUND — HOST RULE MATCHED" : "NOT IN SCOPE / BLOCKED"}</strong>
