@@ -4,19 +4,31 @@
 
 AegisBounty is an open-source workspace for organizing authorized security research, reviewing source code, validating program scope, assessing vulnerability severity, and keeping evidence-backed research notes.
 
-> **Current status:** early scaffold / MVP foundation. Features are being implemented incrementally. Do not treat this project as a production security scanner.
+> **Current status: early MVP.** The implemented feature is a local hostname scope-policy checker. The project is not a production security scanner and most planned modules are not implemented yet.
+
+## Implemented today
+
+- Local-only HTTP/HTTPS URL parsing for scope decisions.
+- Exact hostname and wildcard subdomain rules.
+- Explicit excluded-host rules that take precedence over allowed rules.
+- Blocking for common private, loopback, link-local, multicast, and reserved IP destinations.
+- Embedded URL credentials rejected.
+- Automated regression tests for scope boundary cases.
+- GitHub Actions workflow for type-checking, tests, and production build.
+
+The scope checker does **not** perform DNS resolution, make network requests, scan targets, verify asset ownership, or grant authorization to test.
 
 ## Principles
 
 - **Authorization first:** only assess assets that are explicitly in scope and that you are authorized to test.
-- **Passive by default:** the initial release does not launch attacks, exploit targets, fuzz remote services, or perform intrusive network checks.
+- **Passive by default:** no attacks, exploitation, fuzzing, or intrusive network checks.
 - **Evidence over claims:** findings should include reproducible evidence, validation status, and a clear outcome.
 - **Scope is contextual:** an out-of-scope result must not globally suppress a similar code pattern elsewhere.
 - **Human review:** automated analysis is advisory and must not be presented as a confirmed vulnerability without validation.
 
 ## Planned capabilities
 
-- Program and asset scope management.
+- Program and asset scope management, including path-level rules.
 - Defensive source-code review and finding triage.
 - CVSS v3.1 base-score assistance.
 - Evidence-backed vulnerability reports.
@@ -26,8 +38,8 @@ AegisBounty is an open-source workspace for organizing authorized security resea
 ## Tech stack
 
 - Node.js + TypeScript
-- Express
-- Vite + React
+- Express 5
+- Vite + React 19
 - Zod for input validation
 - Node.js built-in SQLite (planned for persistence)
 
@@ -42,22 +54,22 @@ npm run dev
 
 Open the local URL printed by Vite.
 
-## Available scripts
+## Quality checks
 
 ```bash
-npm run dev       # development server
-npm run build     # production build
-npm run start     # production server
-npm run typecheck # TypeScript checks
+npm run typecheck
+npm test
+npm run build
+npm start
 ```
+
+GitHub Actions runs type-checking, the test suite, and the production build on pushes and pull requests to `main`.
 
 ## Security boundaries
 
 AegisBounty is a research organizer and defensive analysis tool, not permission to test any system. Always read the applicable program policy and obtain authorization before testing. Never submit secrets, private keys, access tokens, or sensitive customer data to the application.
 
-## Roadmap
-
-See [ROADMAP.md](./ROADMAP.md) for the implementation plan and [CONTRIBUTING.md](./CONTRIBUTING.md) for contribution guidelines.
+See [SECURITY.md](./SECURITY.md) for reporting guidance, [ROADMAP.md](./ROADMAP.md) for planned work, and [CONTRIBUTING.md](./CONTRIBUTING.md) for contribution guidelines.
 
 ## License
 
